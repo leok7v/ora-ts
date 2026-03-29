@@ -173,8 +173,11 @@ async function main() {
     terminal: true
   });
 
-  console.log(`🐋 ORCA ready (${currentHistoryFile}). Level ${debugLevel}.`);
-  console.log('Commands: /help, /debug, /reasoning, ! <cmd>, /skill\n');
+  const APP_VERSION = process.env.APP_VERSION || '1.0.0';
+  const BUILD_VERSION = process.env.BUILD_VERSION || 'debug';
+
+  console.log(`🐋 ORCA ${APP_VERSION} (${BUILD_VERSION}) ready (${currentHistoryFile}). Level ${debugLevel}.`);
+  console.log('Commands: /help, /debug, /reasoning, /free, ! <cmd>, /skill\n');
 
   const prompt = () => {
     if ((rl as any).closed) return;

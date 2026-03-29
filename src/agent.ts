@@ -42,6 +42,8 @@ export interface AgentConfig {
   debugLevel?: number;
   reasoningEffort?: 'low' | 'medium' | 'high' | 'off';
   freeMode?: boolean;
+  appVersion?: string;
+  buildVersion?: string;
 }
 
 // The Agent class - runs independently of any UI
@@ -87,16 +89,9 @@ export class Agent extends EventEmitter<AgentEvents> {
       debugLevel: this.debugLevel,
       reasoningEffort: this.reasoningEffort,
       freeMode: this.freeMode,
+      appVersion: config.appVersion ?? '1.0.0',
+      buildVersion: config.buildVersion ?? 'debug',
     };
-  }
-
-  setFreeMode(enabled: boolean): void {
-    this.freeMode = enabled;
-    this.config.freeMode = enabled;
-  }
-
-  getFreeMode(): boolean {
-    return this.freeMode;
   }
 
   setDebugLevel(level: number): void {
@@ -115,6 +110,15 @@ export class Agent extends EventEmitter<AgentEvents> {
 
   getReasoningEffort(): 'low' | 'medium' | 'high' | 'off' {
     return this.reasoningEffort;
+  }
+
+  setFreeMode(enabled: boolean): void {
+    this.freeMode = enabled;
+    this.config.freeMode = enabled;
+  }
+
+  getFreeMode(): boolean {
+    return this.freeMode;
   }
 
   getMessages(): Message[] {
@@ -237,7 +241,6 @@ export class Agent extends EventEmitter<AgentEvents> {
               this.emit('tool:result', anyItem.id, anyItem.results || anyItem.output);
               break;
             case 'reasoning':
-              // Progressively updated reasoning text
               const reasoningPart = anyItem.summary?.find((s: any) => s.type === 'summary_text');
               if (reasoningPart && reasoningPart.text) {
                 this.emit('reasoning:update', reasoningPart.text);
@@ -266,8 +269,8 @@ export class Agent extends EventEmitter<AgentEvents> {
         if (this.debugLevel >= 5) console.log('[DEBUG] No assistant text generated. Synthesis turn...');
         
         const finalResult = this.client.callModel({
-          model: this.config.models.length > 0 ? undefined : this.config.model,
-          models: this.config.models.length > 0 ? this.config.models : undefined,
+          model: targetModel,
+          models: targetModels,
           instructions: this.config.instructions + "\n\nProvide a final concise answer based on all previous tool results.",
           input: this.messages.map((m) => ({ role: m.role as any, content: m.content })),
           reasoning: this.reasoningEffort !== 'off' ? {

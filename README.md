@@ -21,6 +21,11 @@ Resume the previous session:
 ./orca --resume
 ```
 
+### Versioning Scheme
+ORCA uses a dual versioning system:
+- **Marketing Version**: `YY.MM.DD` (e.g., `26.03.29`) - used for public releases and Tauri bundles.
+- **Build Version**: `YYMMDD.HHMM` (UTC) - used for internal build tracking and displayed in the CLI header.
+
 ### In-App Commands
 - `/help` - Show all commands
 - `/debug [0-9|on|off]` - Set verbosity. `9` shows full SDK network logs.
