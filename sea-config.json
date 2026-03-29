@@ -1,5 +1,5 @@
 {
-  "main": "dist/headless.js",
+  "main": "dist/orca-bundle.js",
   "output": "sea-prep.blob",
   "disableExperimentalSEAWarning": true
 }
