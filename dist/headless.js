@@ -72,6 +72,7 @@ async function main() {
         appTitle: process.env.APP_TITLE || 'ORCA - Open Router Compute Agent',
         debugLevel: 0,
         reasoningEffort: 'off',
+        freeMode: true,
         appVersion: APP_VERSION,
         buildVersion: BUILD_VERSION,
     });

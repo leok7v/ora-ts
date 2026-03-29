@@ -53,13 +53,13 @@ export class Agent extends EventEmitter<AgentEvents> {
   private config: Required<Omit<AgentConfig, 'apiKey'>> & { apiKey: string };
   private debugLevel: number = 0;
   private reasoningEffort: 'low' | 'medium' | 'high' | 'off' = 'off';
-  private freeMode: boolean = false;
+  private freeMode: boolean = true;
 
   constructor(config: AgentConfig) {
     super();
     this.debugLevel = config.debugLevel ?? 0;
     this.reasoningEffort = config.reasoningEffort ?? 'off';
-    this.freeMode = config.freeMode ?? false;
+    this.freeMode = config.freeMode ?? true;
     
     const dynamicLogger = {
       log: (...args: any[]) => this.debugLevel >= 9 && console.log('[SDK-LOG]', ...args),
@@ -171,12 +171,8 @@ export class Agent extends EventEmitter<AgentEvents> {
     let targetModels = this.config.models.length > 0 ? this.config.models : undefined;
 
     if (this.freeMode) {
-      targetModel = undefined;
-      targetModels = [
-        'google/gemini-2.0-flash-001:free',
-        'meta-llama/llama-3.3-70b-instruct:free',
-        'mistralai/mistral-7b-instruct:free'
-      ];
+      targetModel = 'openrouter/free';
+      targetModels = undefined;
     }
 
     try {
@@ -239,6 +235,7 @@ export class Agent extends EventEmitter<AgentEvents> {
               this.emit('tool:result', anyItem.id, anyItem.results || anyItem.output);
               break;
             case 'reasoning':
+              // Progressively updated reasoning text
               const reasoningPart = anyItem.summary?.find((s: any) => s.type === 'summary_text');
               if (reasoningPart && reasoningPart.text) {
                 this.emit('reasoning:update', reasoningPart.text);
@@ -252,14 +249,16 @@ export class Agent extends EventEmitter<AgentEvents> {
         }
       }
 
-      for (const msg of assistantMessages.values()) {
-        const content = msg.content
-          ?.filter((c: any) => c.type === 'output_text')
-          ?.map((c: any) => c.text)
-          ?.join('') || '';
-        
-        if (content) {
-          this.messages.push({ role: 'assistant', content });
+      if (Array.isArray(assistantMessages)) {
+        for (const msg of assistantMessages.values()) {
+          const content = msg.content
+            ?.filter((c: any) => c.type === 'output_text')
+            ?.map((c: any) => c.text)
+            ?.join('') || '';
+          
+          if (content) {
+            this.messages.push({ role: 'assistant', content });
+          }
         }
       }
 
@@ -313,12 +312,8 @@ export class Agent extends EventEmitter<AgentEvents> {
     let targetModels = this.config.models.length > 0 ? this.config.models : undefined;
 
     if (this.freeMode) {
-      targetModel = undefined;
-      targetModels = [
-        'google/gemini-2.0-flash-001:free',
-        'meta-llama/llama-3.3-70b-instruct:free',
-        'mistralai/mistral-7b-instruct:free'
-      ];
+      targetModel = 'openrouter/free';
+      targetModels = undefined;
     }
 
     try {
