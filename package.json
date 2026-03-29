@@ -1,0 +1,25 @@
+{
+  "name": "orca",
+  "version": "1.0.0",
+  "description": "ORCA - Open Router Compute Agent",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.tsx",
+    "start:headless": "tsx src/headless.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@openrouter/sdk": "^0.10.2",
+    "eventemitter3": "^5.0.1",
+    "ink": "^4.4.1",
+    "react": "^18.2.0",
+    "zod": "^3.25.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.16",
+    "@types/react": "^18.2.52",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3"
+  }
+}

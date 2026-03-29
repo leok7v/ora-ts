@@ -1,0 +1,3 @@
+#!/bin/zsh
+# OpenRouter Compute Agent (ORCA) wrapper script
+npm run start:headless -- "$@"
