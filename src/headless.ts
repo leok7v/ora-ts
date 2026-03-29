@@ -16,6 +16,9 @@ async function main() {
   let showReasoning = true;
   let currentReasoning = '';
 
+  const APP_VERSION = process.env.APP_VERSION || '1.0.0';
+  const BUILD_VERSION = process.env.BUILD_VERSION || 'debug';
+
   const ORCA_DIR = path.join(process.cwd(), '.ora'); // Keep directory name for continuity or change if desired
   const args = process.argv.slice(2);
   const isResume = args.includes('--resume');
@@ -75,7 +78,9 @@ async function main() {
     httpReferer: process.env.APP_URL || 'https://github.com/OpenRouterTeam/orca',
     appTitle: process.env.APP_TITLE || 'ORCA - Open Router Compute Agent',
     debugLevel: 0,
-    reasoningEffort: 'off'
+    reasoningEffort: 'off',
+    appVersion: APP_VERSION,
+    buildVersion: BUILD_VERSION,
   });
 
   let currentHistoryFile = '';
@@ -172,9 +177,6 @@ async function main() {
     output: process.stdout,
     terminal: true
   });
-
-  const APP_VERSION = process.env.APP_VERSION || '1.0.0';
-  const BUILD_VERSION = process.env.BUILD_VERSION || 'debug';
 
   console.log(`🐋 ORCA ${APP_VERSION} (${BUILD_VERSION}) ready (${currentHistoryFile}). Level ${debugLevel}.`);
   console.log('Commands: /help, /debug, /reasoning, /free, ! <cmd>, /skill\n');

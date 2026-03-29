@@ -173,11 +173,9 @@ export class Agent extends EventEmitter<AgentEvents> {
     if (this.freeMode) {
       targetModel = undefined;
       targetModels = [
-        'google/gemini-2.5-flash:free',
-        'meta-llama/llama-3-8b-instruct:free',
-        'meta-llama/llama-3.1-8b-instruct:free',
-        'mistralai/mistral-7b-instruct:free',
-        'openchat/openchat-7b:free'
+        'google/gemini-2.0-flash-001:free',
+        'meta-llama/llama-3.3-70b-instruct:free',
+        'mistralai/mistral-7b-instruct:free'
       ];
     }
 
@@ -317,11 +315,9 @@ export class Agent extends EventEmitter<AgentEvents> {
     if (this.freeMode) {
       targetModel = undefined;
       targetModels = [
-        'google/gemini-2.5-flash:free',
-        'meta-llama/llama-3-8b-instruct:free',
-        'meta-llama/llama-3.1-8b-instruct:free',
-        'mistralai/mistral-7b-instruct:free',
-        'openchat/openchat-7b:free'
+        'google/gemini-2.0-flash-001:free',
+        'meta-llama/llama-3.3-70b-instruct:free',
+        'mistralai/mistral-7b-instruct:free'
       ];
     }
 
