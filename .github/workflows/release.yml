@@ -148,8 +148,12 @@ jobs:
         shell: bash
         working-directory: tauri-app
         run: |
-          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" package.json
-          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" src-tauri/tauri.conf.json
+          # Convert YY.MM.DD to SemVer X.Y.Z
+          MARKETING="${{ needs.prepare.outputs.marketing_version }}"
+          SEMVER=$(echo $MARKETING | awk -F. '{printf "%d.%d.%d", $1, $2, $3}')
+          echo "Converting $MARKETING to $SEMVER"
+          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"$SEMVER\"/" package.json
+          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"$SEMVER\"/" src-tauri/tauri.conf.json
 
       - name: Install dependencies
         run: npm install
