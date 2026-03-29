@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^20.11.16",
     "@types/react": "^18.2.52",
+    "postject": "^1.0.0-alpha.6",
     "tsx": "^4.7.1",
     "typescript": "^5.3.3"
   }
