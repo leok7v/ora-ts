@@ -86,8 +86,8 @@ jobs:
       - name: Inject Version into Code
         shell: bash
         run: |
-          sed -i "s/process.env.APP_VERSION || '1.0.0'/process.env.APP_VERSION || '${{ needs.prepare.outputs.marketing_version }}'/" src/headless.ts
-          sed -i "s/process.env.BUILD_VERSION || 'debug'/process.env.BUILD_VERSION || '${{ needs.prepare.outputs.build_version }}'/" src/headless.ts
+          sed -i.bak "s/process.env.APP_VERSION || '1.0.0'/process.env.APP_VERSION || '${{ needs.prepare.outputs.marketing_version }}'/" src/headless.ts
+          sed -i.bak "s/process.env.BUILD_VERSION || 'debug'/process.env.BUILD_VERSION || '${{ needs.prepare.outputs.build_version }}'/" src/headless.ts
 
       - name: Build and Bundle
         run: npm run build
@@ -148,8 +148,8 @@ jobs:
         shell: bash
         working-directory: tauri-app
         run: |
-          sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" package.json
-          sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" src-tauri/tauri.conf.json
+          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" package.json
+          sed -i.bak "s/\"version\": \"[^\"]*\"/\"version\": \"${{ needs.prepare.outputs.marketing_version }}\"/" src-tauri/tauri.conf.json
 
       - name: Install dependencies
         run: npm install
