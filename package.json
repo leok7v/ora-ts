@@ -8,7 +8,7 @@
     "start": "tsx src/index.tsx",
     "start:headless": "tsx src/headless.ts",
     "build": "tsc && npm run bundle",
-    "bundle": "esbuild src/headless.ts --bundle --platform=node --format=cjs --outfile=dist/orca-bundle.js --minify"
+    "bundle": "esbuild src/headless.ts --bundle --platform=node --format=cjs --outfile=dist/orca-bundle.js --minify --keep-names"
   },
   "dependencies": {
     "@openrouter/sdk": "^0.10.2",
